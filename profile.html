@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
+    <title>Profile</title>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-light bg-light shadow-sm px-3">
+        <button class="btn btn-outline-secondary me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+            <i class="bi bi-list"></i>
+        </button>
+        <nav aria-label="breadcrumb" class="navbar-brand mb-0">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Profile</li>
+            </ol>
+        </nav>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas offcanvas-start text-bg-dark d-flex flex-column" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title text-white">Dashboard</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <hr>
+
+        <div class="offcanvas-body d-flex flex-column flex-grow-1">
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link text-white">
+                        <i class="bi bi-speedometer me-2"></i> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin.html" class="nav-link text-white">
+                        <i class="bi bi-person-fill me-2"></i> Admin Management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="scholarshipapplication.html" class="nav-link text-white">
+                        <i class="bi bi-backpack2-fill me-2"></i> Scholarship Applications
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active text-white">
+                        <i class="bi bi-person-circle me-2"></i> Profile
+                    </a>
+                </li>
+            </ul>
+
+            <hr class="text-white mt-auto">
+
+            <div class="dropdown dropup">
+                <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle p-2" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="assets/images/Mark%20James.jpg" alt="Profile" width="50" height="50" class="rounded-circle me-2" style="object-fit: cover;">
+                    <strong>Rivera, Alex</strong>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+                    <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="index.html">Sign out</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="page-header mb-4">
+            <div>
+                <h4 class="mb-1">Profile</h4>
+                <p class="text-muted mb-0">Update your profile details and preferences.</p>
+            </div>
+            <button class="btn btn-primary btn-cta" id="saveProfileBtn">
+                <i class="bi bi-save me-1"></i> Save Changes
+            </button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card shadow-sm profile-card">
+                    <div class="card-body text-center">
+                        <img id="profileAvatar" src="assets/images/Mark%20James.jpg" alt="Profile" class="rounded-circle profile-avatar mb-3">
+                        <h5 class="mb-1" id="profileName">Alex Rivera</h5>
+                        <p class="text-muted mb-3" id="profileRole">Administrator</p>
+                        <input type="file" class="form-control" id="profileImageInput" accept="image/*">
+                        <small class="text-muted d-block mt-2">Upload a square image for best results.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="mb-3">Personal Information</h6>
+                        <form id="profileForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="firstName">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="lastName">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="role">Role</label>
+                                    <select class="form-select" id="role">
+                                        <option value="Administrator">Administrator</option>
+                                        <option value="Super Admin">Super Admin</option>
+                                        <option value="Reviewer">Reviewer</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="status">Status</label>
+                                    <select class="form-select" id="status">
+                                        <option value="online">Online</option>
+                                        <option value="offline">Offline</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label" for="bio">Bio</label>
+                                    <textarea class="form-control" id="bio" rows="4" placeholder="Share a short bio..."></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body">
+                        <h6 class="mb-3">Account Preferences</h6>
+                        <div class="d-flex flex-column gap-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="notifSwitch" checked>
+                                <label class="form-check-label" for="notifSwitch">Email me about new applications</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="digestSwitch">
+                                <label class="form-check-label" for="digestSwitch">Weekly summary digest</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="actionToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="actionToastBody">Profile updated.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="assets/js/profile.js"></script>
+</body>
+</html>

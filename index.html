@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>CRUD</title>
+</head>
+<body>
+    <main class="page">
+        <div class="form-container">
+            <div class="form-box">
+                <div class="text-center mb-3">
+                    <h3 class="fw-bold mb-0" style="color:#6366f1;">Welcome</h3>
+                    <p class="text-muted mb-0">Sign in or create an account</p>
+                </div>
+                <ul class="nav nav-tabs justify-content-center mb-4" id="authTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="signin-tab" data-bs-toggle="tab" data-bs-target="#signin" type="button" role="tab" aria-controls="signin" aria-selected="true">Sign In</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="signup-tab" data-bs-toggle="tab" data-bs-target="#signup" type="button" role="tab" aria-controls="signup" aria-selected="false">Sign Up</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="authTabsContent">
+                    <div class="tab-pane fade show active" id="signin" role="tabpanel" aria-labelledby="signin-tab" tabindex="0">
+                        <form method="POST" action="#" autocomplete="off" id="signinForm">
+                            <div class="visually-hidden" aria-live="polite" id="signin-status"></div>
+                            <div class="mb-3">
+                                <label for="login-email" class="form-label"><i class="bi bi-envelope me-1"></i>Email</label>
+                                <input type="email" name="email" class="form-control" id="login-email" placeholder="Enter your email" required autofocus>
+                            </div>
+                            <div class="mb-3">
+                                <label for="login-password" class="form-label"><i class="bi bi-lock me-1"></i>Password</label>
+                                <div class="input-group">
+                                    <input type="password" name="password" class="form-control" id="login-password" placeholder="Enter your password" required>
+                                    <button class="show-hide-btn px-3" type="button" aria-label="Show password" onclick="togglePassword('login-password', this)">
+                                        <i class="bi bi-eye-fill text-secondary"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">Use at least 8 characters with a number.</div>
+                            </div>
+                            <button type="submit" name="login" class="btn btn-primary w-100">Login</button>
+                        </form>
+                    </div>
+                    <div class="tab-pane fade" id="signup" role="tabpanel" aria-labelledby="signup-tab" tabindex="0">
+                        <form action="#" method="POST" enctype="multipart/form-data" autocomplete="off" id="signupForm">
+                            <div class="visually-hidden" aria-live="polite" id="signup-status"></div>
+                            <div class="row mb-3">
+                                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                                    <label for="signup-firstname" class="form-label"><i class="bi bi-person me-1"></i>First Name</label>
+                                    <input type="text" name="firstname" class="form-control" id="signup-firstname" placeholder="Enter your first name" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="signup-lastname" class="form-label"><i class="bi bi-person me-1"></i>Last Name</label>
+                                    <input type="text" name="lastname" class="form-control" id="signup-lastname" placeholder="Enter your last name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signup-email" class="form-label"><i class="bi bi-envelope me-1"></i>Email</label>
+                                <input type="email" name="email" class="form-control" id="signup-email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signup-password" class="form-label"><i class="bi bi-lock me-1"></i>Password</label>
+                                <div class="input-group">
+                                    <input type="password" name="password" class="form-control" id="signup-password" placeholder="Enter your password" required>
+                                    <button class="show-hide-btn px-3" type="button" aria-label="Show password" onclick="togglePassword('signup-password', this)">
+                                        <i class="bi bi-eye-fill text-secondary"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">Use at least 8 characters with a number.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signup-profileImage" class="form-label"><i class="bi bi-image me-1"></i>Upload Profile Image</label>
+                                <input type="file" name="profile_image" class="form-control mb-2" id="signup-profileImage" accept="image/jpg, image/jpeg, image/png" required onchange="previewProfileImage(this)">
+                                <div class="preview-wrap">
+                                    <img id="previewImage" src="#" alt="Profile Preview" class="img-fluid rounded preview-img" style="display: none;" />
+                                    <button class="btn btn-link p-0 preview-remove" type="button" id="removeImage" onclick="clearProfileImage()" style="display: none;">Remove image</button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" name="submit">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/function.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const key = "demo_disclaimer_seen";
+            if (localStorage.getItem(key)) return;
+            localStorage.setItem(key, "1");
+            if (window.Swal) {
+                Swal.fire({
+                    icon: "info",
+                    title: "Demo Only",
+                    html: "This system is for UI/UX demo purposes and basic CRUD using <b>localStorage</b> only.<br><br><b>Dummy Account:</b><br>Email: demo@local.test<br>Password: demo1234<br><br>You can also create your own account.",
+                    confirmButtonText: "Got it"
+                });
+            }
+        });
+    </script>
+</body>
+</html>
